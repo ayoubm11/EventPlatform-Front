@@ -1,0 +1,75 @@
+<div class="event-list-container">
+  <!-- Hero Section -->
+  <div class="hero-section bg-primary text-white py-5">
+    <div class="container">
+      <h1 class="display-4 fw-bold">Découvrez nos événements</h1>
+      <p class="lead">Trouvez et réservez vos billets pour les meilleurs événements</p>
+    </div>
+  </div>
+
+  <div class="container my-5">
+    <!-- Filters -->
+    <div class="card shadow-sm mb-4">
+      <div class="card-body">
+        <div class="row g-3">
+          <div class="col-md-6">
+            <div class="input-group">
+              <span class="input-group-text"><i class="bi bi-search"></i></span>
+              <input 
+                type="text" 
+                class="form-control" 
+                placeholder="Rechercher un événement..."
+                [(ngModel)]="searchText"
+                (ngModelChange)="filterEvents()">
+            </div>
+          </div>
+          
+          <div class="col-md-4">
+            <div class="input-group">
+              <span class="input-group-text"><i class="bi bi-geo-alt"></i></span>
+              <select 
+                class="form-select"
+                [(ngModel)]="selectedLieu"
+                (ngModelChange)="filterEvents()">
+                <option value="">Tous les lieux</option>
+                @for (lieu of lieux; track lieu) {
+                  <option [value]="lieu">{{ lieu }}</option>
+                }
+              </select>
+            </div>
+          </div>
+          
+          <div class="col-md-2">
+            <button class="btn btn-outline-secondary w-100" (click)="clearFilters()">
+              <i class="bi bi-x-circle"></i> Effacer
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Loading State -->
+    @if (loading) {
+      <app-loading></app-loading>
+    }
+
+    <!-- Events Grid -->
+    @if (!loading) {
+      @if (filteredEvents.length > 0) {
+        <div class="row row-cols-1 row-cols-md-2 row-cols-lg-3 g-4">
+          @for (event of filteredEvents; track event.id) {
+            <div class="col">
+              <app-event-card [event]="event"></app-event-card>
+            </div>
+          }
+        </div>
+      } @else {
+        <div class="text-center py-5">
+          <i class="bi bi-calendar-x display-1 text-muted"></i>
+          <h3 class="mt-3">Aucun événement trouvé</h3>
+          <p class="text-muted">Essayez de modifier vos critères de recherche</p>
+        </div>
+      }
+    }
+  </div>
+</div>

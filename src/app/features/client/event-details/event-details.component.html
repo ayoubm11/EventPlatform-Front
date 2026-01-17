@@ -1,0 +1,135 @@
+<div class="event-details-container">
+  @if (loading) {
+    <app-loading></app-loading>
+  }
+
+  @if (!loading && event) {
+    <!-- Event Header -->
+    <div class="event-header">
+      <img [src]="getImageUrl()" [alt]="event.titre" class="event-image">
+      <div class="event-overlay">
+        <div class="container">
+          <h1 class="display-4 fw-bold text-white">{{ event.titre }}</h1>
+        </div>
+      </div>
+    </div>
+
+    <!-- Event Content -->
+    <div class="container my-5">
+      <div class="row">
+        <div class="col-lg-8">
+          <div class="card shadow-sm mb-4">
+            <div class="card-body">
+              <h2 class="card-title">
+                <i class="bi bi-info-circle text-primary"></i> Description
+              </h2>
+              <p class="card-text">{{ event.description }}</p>
+            </div>
+          </div>
+
+          <div class="card shadow-sm">
+            <div class="card-body">
+              <h2 class="card-title">
+                <i class="bi bi-ticket-perforated text-primary"></i> 
+                Billets Disponibles
+              </h2>
+              
+              @if (tickets.length > 0) {
+                <div class="row row-cols-1 row-cols-md-2 g-3">
+                  @for (ticket of tickets; track ticket.id) {
+                    <div class="col">
+                      <div class="card h-100 border-primary">
+                        <div class="card-body">
+                          <h5 class="card-title">{{ ticket.type }}</h5>
+                          <p class="card-text">
+                            <span class="display-6 text-primary fw-bold">
+                              {{ ticket.prix }} DH
+                            </span>
+                          </p>
+                          <button 
+                            class="btn btn-primary w-100"
+                            (click)="reserveTicket(ticket)"
+                            [disabled]="reserving">
+                            @if (reserving) {
+                              <span class="spinner-border spinner-border-sm me-2"></span>
+                              Réservation...
+                            } @else {
+                              <i class="bi bi-cart-plus me-2"></i>
+                              Réserver
+                            }
+                          </button>
+                        </div>
+                      </div>
+                    </div>
+                  }
+                </div>
+              } @else {
+                <div class="alert alert-warning">
+                  <i class="bi bi-exclamation-triangle"></i>
+                  Aucun billet disponible pour cet événement
+                </div>
+              }
+            </div>
+          </div>
+        </div>
+
+        <!-- Event Info Sidebar -->
+        <div class="col-lg-4">
+          <div class="card shadow-sm sticky-top" style="top: 20px;">
+            <div class="card-body">
+              <h4 class="card-title mb-4">Informations</h4>
+              
+              <div class="info-item">
+                <i class="bi bi-calendar-event text-primary"></i>
+                <div>
+                  <small class="text-muted">Date</small>
+                  <p class="mb-0 fw-bold">{{ event.date | date:'dd MMMM yyyy' }}</p>
+                </div>
+              </div>
+
+              <hr>
+
+              <div class="info-item">
+                <i class="bi bi-clock text-primary"></i>
+                <div>
+                  <small class="text-muted">Heure</small>
+                  <p class="mb-0 fw-bold">{{ event.date | date:'HH:mm' }}</p>
+                </div>
+              </div>
+
+              <hr>
+
+              <div class="info-item">
+                <i class="bi bi-geo-alt text-danger"></i>
+                <div>
+                  <small class="text-muted">Lieu</small>
+                  <p class="mb-0 fw-bold">{{ event.lieu }}</p>
+                </div>
+              </div>
+
+              <hr>
+
+              <div class="info-item">
+                <i class="bi bi-people text-success"></i>
+                <div>
+                  <small class="text-muted">Capacité</small>
+                  <p class="mb-0 fw-bold">{{ event.capacite }} places</p>
+                </div>
+              </div>
+
+              <hr>
+
+              <div class="info-item">
+                <i class="bi bi-tag text-warning"></i>
+                <div>
+                  <small class="text-muted">Prix à partir de</small>
+                  <p class="mb-0 fw-bold text-primary display-6">{{ event.prix }} DH</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  }
+</div>

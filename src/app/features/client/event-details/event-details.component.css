@@ -1,0 +1,31 @@
+.event-header {
+  position: relative;
+  height: 400px;
+  overflow: hidden;
+}
+
+.event-image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.event-overlay {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  background: linear-gradient(to top, rgba(0,0,0,0.8), transparent);
+  padding: 3rem 0 2rem;
+}
+
+.info-item {
+  display: flex;
+  align-items: start;
+  gap: 1rem;
+}
+
+.info-item i {
+  font-size: 1.5rem;
+  margin-top: 0.25rem;
+}

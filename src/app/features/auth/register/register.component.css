@@ -1,0 +1,26 @@
+.register-container {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  padding: 2rem 0;
+}
+
+.card {
+  border: none;
+  border-radius: 15px;
+}
+
+.input-group-text {
+  background-color: #f8f9fa;
+  border-right: none;
+}
+
+.form-control, .form-select {
+  border-left: none;
+}
+
+.form-control:focus, .form-select:focus {
+  border-color: #ced4da;
+  box-shadow: none;
+}
